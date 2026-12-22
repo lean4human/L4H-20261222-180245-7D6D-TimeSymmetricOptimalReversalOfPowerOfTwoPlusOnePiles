@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-180245-7D6D-TimeSymmetricOptimalReversalOfPowerOfTwoPlusOnePiles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2a9209bea55db198100cd062808fa020ad46730bcc837a0826fcdb06add9386f",
+      "source": {
+        "revision": "bf71bada6fe5540ae98b9c2bac327cba799978ef",
+        "path": "README.md",
+        "sha256": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3",
+        "authors": [
+          "Martin Strehler"
+        ],
+        "locator": "Page 1, Section 1, list of results, item 2",
+        "prior_credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida (2012) first showed with a different, recursive algorithm that the bound is attained for these numbers of piles. Martin Strehler gives the time-symmetric construction in Definition 10 and proves it in Theorem 12 of the selected edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge1$, $n=2^m+1$ and $W=\\lceil n(2n-1)/3\\rceil$. There are positions $P_0,P_1,\\dots,P_W$ such that $P_0$ is the start $\\{1,1\\},\\dots,\\{n,n\\}$, $P_W$ is the reversed position, each $P_{t+1}$ arises from $P_t$ by one move, and $P_{W-t}=\\sigma(P_t)$ for every $0\\le t\\le W$, where $\\sigma$ renames every card $v$ to $n+1-v$.",
+          "title": "A time-symmetric optimal reversal of one more than a power of two piles of two cards",
+          "value": "The construction gives an explicit, non-recursive optimal solution whose second half is the mirror image of the first, which halves what must be checked."
+        },
+        "zh": {
+          "statement": "设 $m\\ge1$，$n=2^m+1$，$W=\\lceil n(2n-1)/3\\rceil$。存在局面 $P_0,P_1,\\dots,P_W$，使得 $P_0$ 为初始局面 $\\{1,1\\},\\dots,\\{n,n\\}$，$P_W$ 为反转后的局面，每个 $P_{t+1}$ 由 $P_t$ 经一步操作得到，并且对每个 $0\\le t\\le W$ 有 $P_{W-t}=\\sigma(P_t)$，其中 $\\sigma$ 将每张牌 $v$ 改名为 $n+1-v$。",
+          "title": "比二的幂多一堆的每堆两张牌的时间对称最优反转",
+          "value": "该构造给出一个显式的非递归最优解，其后半是前半的镜像，从而使需要检验的内容减半。"
+        }
+      }
+    }
+  }
 }
