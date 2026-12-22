@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m is positive, so n is at least three. The middle index is included because the condition ranges through the closed interval from zero to W.",
+      "clause": "source-claim",
+      "conclusion": "Theorem 12 constructs a run for n equal to one more than a power of two, with reversal and renaming symmetry at every time index. The Lean target states the same position sequence and the same involution.",
+      "definitions": "Theorem 12 constructs a run for n equal to one more than a power of two, with reversal and renaming symmetry at every time index. The Lean target states the same position sequence and the same involution.",
+      "dependencies": "The frozen target elaborated independently with the pinned Lean environment and no task-specific axioms.",
+      "hypotheses": "Theorem 12 constructs a run for n equal to one more than a power of two, with reversal and renaming symmetry at every time index. The Lean target states the same position sequence and the same involution.",
+      "nonvacuity": "m is positive, so n is at least three. The middle index is included because the condition ranges through the closed interval from zero to W.",
+      "quantifiers": "Theorem 12 constructs a run for n equal to one more than a power of two, with reversal and renaming symmetry at every time index. The Lean target states the same position sequence and the same involution.",
+      "scope_and_credit": "Strehler Theorem 12 and Lemma 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23e1da9f35bee456aeb2ed77145120ef7a12fcb1149bfa7c26962eca45bcdd26",
+  "repository": "lean4human/L4H-20261222-180245-7D6D-TimeSymmetricOptimalReversalOfPowerOfTwoPlusOnePiles",
+  "reviewer_operation": "site-review-x_gO9VhKHrjMnoJbF9HjrKWdyBk_JaSYp_A6m88bmok",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem 12 constructs a run for n equal to one more than a power of two, with reversal and renaming symmetry at every time index. The Lean target states the same position sequence and the same involution. m is positive, so n is at least three. The middle index is included because the condition ranges through the closed interval from zero to W.",
+  "source_digest": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3",
+  "target_id": "proposition"
+}

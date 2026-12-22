@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a new construction for n = 2^m + 1 that is invariant under time reversal combined with renaming v ↦ n + 1 − v",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    ∃ p : ℕ → PilePosition (2 ^ m + 1),\n      pileRun (2 ^ m + 1) (winklerBound (2 ^ m + 1)) p ∧\n      ∀ t ≤ winklerBound (2 ^ m + 1),\n        p (winklerBound (2 ^ m + 1) - t) = pileRename (p t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bf71bada6fe5540ae98b9c2bac327cba799978ef",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for every exponent from one on, asserting a run of exactly the bound many moves that is invariant under reversing time and renaming every card to its mirror card.",
+      "credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida (2012) first showed with a different, recursive algorithm that the bound is attained for these numbers of piles. Martin Strehler gives the time-symmetric construction in Definition 10 and proves it in Theorem 12 of the selected edition.",
+      "motivation": "The construction gives an explicit, non-recursive optimal solution whose second half is the mirror image of the first, which halves what must be checked.",
+      "statement": "Let $m\\ge1$, $n=2^m+1$ and $W=\\lceil n(2n-1)/3\\rceil$. There are positions $P_0,P_1,\\dots,P_W$ such that $P_0$ is the start $\\{1,1\\},\\dots,\\{n,n\\}$, $P_W$ is the reversed position, each $P_{t+1}$ arises from $P_t$ by one move, and $P_{W-t}=\\sigma(P_t)$ for every $0\\le t\\le W$, where $\\sigma$ renames every card $v$ to $n+1-v$.",
+      "title": "A time-symmetric optimal reversal of one more than a power of two piles of two cards"
+    },
+    "zh": {
+      "contribution": "Lean 命题对从一起的每个指数断言存在一个恰为下界步数的操作序列，它在时间反转并将每张牌改名为其镜像牌时保持不变。",
+      "credit": "Hiro Ito、Junichi Teruyama 与 Yuichi Yoshida（2012 年）首先用另一种递归算法证明对这些堆数下界可达。Martin Strehler 在本版定义 10 中给出时间对称的构造，并在定理 12 中加以证明。",
+      "motivation": "该构造给出一个显式的非递归最优解，其后半是前半的镜像，从而使需要检验的内容减半。",
+      "statement": "设 $m\\ge1$，$n=2^m+1$，$W=\\lceil n(2n-1)/3\\rceil$。存在局面 $P_0,P_1,\\dots,P_W$，使得 $P_0$ 为初始局面 $\\{1,1\\},\\dots,\\{n,n\\}$，$P_W$ 为反转后的局面，每个 $P_{t+1}$ 由 $P_t$ 经一步操作得到，并且对每个 $0\\le t\\le W$ 有 $P_{W-t}=\\sigma(P_t)$，其中 $\\sigma$ 将每张牌 $v$ 改名为 $n+1-v$。",
+      "title": "比二的幂多一堆的每堆两张牌的时间对称最优反转"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-180245-7D6D-TimeSymmetricOptimalReversalOfPowerOfTwoPlusOnePiles",
+  "review_scope": {
+    "boundary_cases": "m equal to zero, two piles, is outside Definition 10, which assumes m at least one; that case is covered by point values. The invariance is required at every time from zero to the bound, including both ends, where it says that renaming exchanges the start and the reversed position.",
+    "correspondence": {
+      "conclusion": "Some run of exactly winklerBound moves reverses these piles, and for every t up to winklerBound the position after winklerBound minus t moves is the renamed position after t moves.",
+      "correspondence": "Invariance under time reversal combined with renaming means that the position after W minus t moves is the renamed position after t moves, for every t up to W. With cards named by their starting pile, renaming to the mirror card is the same map as the edition's renaming in its naming by destination. A run of exactly W moves gives the solution of total defect n in Theorem 12, whose length is the bound.",
+      "definitions": "pileRename p applies Fin.rev to every card of every pile, which is the renaming of every card to its mirror card. pileRun and winklerBound are as for the lower bound.",
+      "hypotheses": "m is at least one, and the number of piles is one more than two to the power m.",
+      "reviewer": "site-review-x_gO9VhKHrjMnoJbF9HjrKWdyBk_JaSYp_A6m88bmok",
+      "scope": "Every exponent m from one on.",
+      "source_statement": "Page 1, Section 1, list of results, item 2: a new construction for n = 2^m + 1 that is invariant under time reversal combined with renaming v ↦ n + 1 − v"
+    },
+    "dependencies": "Mathlib with file-scope definitions of the positions of the card puzzle as maps from the piles to multisets of cards, the starting and reversed positions, one exchange between adjacent piles, runs and solvability with a given number of moves, the least number of moves, Winkler's bound as a natural number quotient and the renaming of every card to its mirror card.",
+    "domains": "m is a natural number, the number of piles is two to the power m plus one, and positions are as for the lower bound.",
+    "nonvacuity": "For m equal to one there are three piles and the bound is five; the Rust replay exhibits such a run.",
+    "preparer": "site-publication-bf71bada6fe5540ae98b9c2bac327cba799978ef",
+    "reviewer": "site-review-x_gO9VhKHrjMnoJbF9HjrKWdyBk_JaSYp_A6m88bmok",
+    "source_sha256": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3",
+    "target_digest": "2a9209bea55db198100cd062808fa020ad46730bcc837a0826fcdb06add9386f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Strehler"
+    ],
+    "locator": "Page 1, Section 1, list of results, item 2",
+    "path": "README.md",
+    "prior_credit": "Hiro Ito, Junichi Teruyama and Yuichi Yoshida (2012) first showed with a different, recursive algorithm that the bound is attained for these numbers of piles. Martin Strehler gives the time-symmetric construction in Definition 10 and proves it in Theorem 12 of the selected edition.",
+    "revision": "bf71bada6fe5540ae98b9c2bac327cba799978ef",
+    "sha256": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3"
+  },
+  "source_digest": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3",
+  "sources": {
+    "README.md": {
+      "sha256": "5a033772a3a6c776f560f3be5e3908233fd6b7af645ccce0d0278fb78edb70d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A position of the card puzzle with `n` piles: pile `i` holds a multiset of cards, and each\ncard is named by the pile where it starts. -/\nabbrev PilePosition (n : ℕ) := Fin n → Multiset (Fin n)\n\n/-- The starting position: pile `i` holds two copies of card `i`. -/\ndef pileStart (n : ℕ) : PilePosition n := fun i => {i, i}\n\n/-- The target position with the order of the piles reversed: pile `i` holds two copies of\ncard `Fin.rev i`, the card that starts in the mirror pile. -/\ndef pileGoal (n : ℕ) : PilePosition n := fun i => {Fin.rev i, Fin.rev i}\n\n/-- One move transposes a card `x` of pile `i` with a different card `y` of the adjacent\npile `j`, the pile just right of `i`. -/\ndef pileMove (n : ℕ) (p q : PilePosition n) : Prop :=\n  ∃ i j : Fin n, j.val = i.val + 1 ∧ ∃ x ∈ p i, ∃ y ∈ p j, x ≠ y ∧\n    q = Function.update (Function.update p i (y ::ₘ (p i).erase x)) j (x ::ₘ (p j).erase y)\n\n/-- `pileRun n k p`: the positions `p 0, p 1, ..., p k` start at the starting position, finish\nat the reversed position, and consecutive positions differ by one move. -/\ndef pileRun (n k : ℕ) (p : ℕ → PilePosition n) : Prop :=\n  p 0 = pileStart n ∧ p k = pileGoal n ∧ ∀ t < k, pileMove n (p t) (p (t + 1))\n\n/-- `pileSolvable n k`: some sequence of exactly `k` moves reverses the order of the piles. -/\ndef pileSolvable (n k : ℕ) : Prop :=\n  ∃ p : ℕ → PilePosition n, pileRun n k p\n\n/-- Winkler's bound, the least integer at least `n * (2 * n - 1) / 3`. -/\ndef winklerBound (n : ℕ) : ℕ :=\n  (n * (2 * n - 1) + 2) / 3\n\n/-- Renaming every card `v` of a position to its mirror card `Fin.rev v`. -/\ndef pileRename {n : ℕ} (p : PilePosition n) : PilePosition n :=\n  fun i => (p i).map Fin.rev\n\n/-- For `n = 2 ^ m + 1` with `m ≥ 1` some solution with `winklerBound n` moves is invariant\nunder reversing time and renaming every card to its mirror card. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    ∃ p : ℕ → PilePosition (2 ^ m + 1),\n      pileRun (2 ^ m + 1) (winklerBound (2 ^ m + 1)) p ∧\n      ∀ t ≤ winklerBound (2 ^ m + 1),\n        p (winklerBound (2 ^ m + 1) - t) = pileRename (p t)\n",
+    "state": "preparing",
+    "target_digest": "2a9209bea55db198100cd062808fa020ad46730bcc837a0826fcdb06add9386f"
+  },
+  "target_id": "proposition"
+}
